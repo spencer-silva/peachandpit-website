@@ -20,41 +20,41 @@
   <link rel="icon" type="image/png" href="Designer-4-removebg-preview.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+    /* Colors come from the badge artwork */
     :root {
-      --peach: #ffb99e;
-      --peach-light: #fff4f0;
-      --peach-mid: #ffd4c2;
-      --peach-dark: #e8875f;
-      --peach-deep: #9a4520; /* peach for small text: readable on light backgrounds */
-      --pit: #3d2314;
-      --pit-mid: #7a4a2e;
+      --cream: #fff6e3;
+      --butter: #fde4b9;
+      --mustard: #e9ae45;
+      --teal: #70bbb3;
+      --teal-deep: #17414a;
+      --tomato: #b93a22;
+      --ink: #2b1208;
+      --brown: #5c3521;
       --white: #ffffff;
-      --gray: #f7f3f0;
-      --text: #2d1a0e;
-      --text-light: #7a6358;
     }
 
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: 'Inter', sans-serif;
-      color: var(--text);
-      background: var(--white);
+      font-family: 'Karla', system-ui, sans-serif;
+      font-size: 1.05rem;
+      color: var(--ink);
+      background: var(--cream);
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
-    h1, h2, h3 { text-wrap: balance; }
+    h1, h2, h3 { font-weight: 400; text-wrap: balance; } /* Caprasimo has one weight */
     p { text-wrap: pretty; }
 
-    a { -webkit-tap-highlight-color: rgba(255,185,158,0.3); }
+    a { -webkit-tap-highlight-color: rgba(233,174,69,0.3); }
 
     a:focus-visible {
-      outline: 3px solid var(--peach-deep);
+      outline: 3px solid var(--tomato);
       outline-offset: 3px;
       border-radius: 4px;
     }
@@ -64,7 +64,7 @@
 
     .promo-banner a:focus-visible,
     .reviews a:focus-visible,
-    footer a:focus-visible { outline-color: var(--peach); }
+    footer a:focus-visible { outline-color: var(--mustard); }
 
     .skip-link {
       position: absolute;
@@ -73,7 +73,7 @@
       z-index: 200;
       padding: 0.6rem 1rem;
       border-radius: 8px;
-      background: var(--pit);
+      background: var(--ink);
       color: var(--white);
     }
 
@@ -89,10 +89,10 @@
       justify-content: space-between;
       gap: 1.5rem;
       padding: 1rem 2rem;
-      background: rgba(255,255,255,0.92);
+      background: rgba(255,246,227,0.94);
       -webkit-backdrop-filter: blur(12px);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255,185,158,0.2);
+      border-bottom: 1px solid rgba(233,174,69,0.2);
     }
 
     .nav-logo {
@@ -110,10 +110,10 @@
 
     .nav-logo span {
       white-space: nowrap;
-      font-family: 'Playfair Display', serif;
+      font-family: 'Caprasimo', Georgia, serif;
       font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--pit);
+      font-weight: 400;
+      color: var(--ink);
     }
 
     .nav-links {
@@ -128,16 +128,16 @@
       text-decoration: none;
       font-size: 0.9rem;
       font-weight: 500;
-      color: var(--pit-mid);
+      color: var(--brown);
       transition: color 0.2s;
     }
 
-    .nav-links a:hover { color: var(--peach-deep); }
+    .nav-links a:hover { color: var(--tomato); }
 
     .nav-cta {
       padding: 0.55rem 1rem;
       border-radius: 10px;
-      background: var(--pit);
+      background: var(--ink);
       color: var(--white);
       font-size: 0.9rem;
       font-weight: 600;
@@ -146,13 +146,13 @@
       transition: background 0.2s;
     }
 
-    .nav-cta:hover { background: var(--pit-mid); }
+    .nav-cta:hover { background: var(--brown); }
     .nav-cta:focus-visible { border-radius: 10px; }
 
     /* PROMO BANNER */
     .promo-banner {
-      background: var(--pit);
-      color: var(--peach-mid);
+      background: var(--ink);
+      color: var(--butter);
       text-align: center;
       padding: 0.55rem 1rem;
       font-size: 0.85rem;
@@ -161,10 +161,10 @@
       line-height: 1.5;
     }
 
-    .promo-banner strong { color: var(--peach); }
+    .promo-banner strong { color: var(--mustard); }
 
     .promo-banner a {
-      color: var(--peach-mid);
+      color: var(--butter);
       text-decoration: underline;
       text-underline-offset: 2px;
       white-space: nowrap;
@@ -172,55 +172,66 @@
 
     /* HERO */
     .hero {
-      min-height: 90vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 5rem 2rem 4rem;
-      background: linear-gradient(160deg, var(--peach-light) 0%, var(--white) 60%);
       position: relative;
       isolation: isolate;
       overflow: hidden;
+      padding: 4rem 2rem;
+      background: var(--butter);
     }
 
-    .hero::before {
-      content: '';
-      position: absolute;
-      width: 600px;
-      height: 600px;
-      border-radius: 50%;
-      background: radial-gradient(circle, var(--peach-mid) 0%, transparent 70%);
-      top: -200px;
-      right: -150px;
-      opacity: 0.4;
-      z-index: -1; /* behind the headline */
-      pointer-events: none;
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 3rem;
+      align-items: center;
     }
 
     .hero h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2.8rem, 7vw, 5rem);
-      font-weight: 700;
-      line-height: 1.1;
-      letter-spacing: -0.01em;
-      color: var(--pit);
-      max-width: 700px;
-      margin-bottom: 1.4rem;
+      font-family: 'Caprasimo', Georgia, serif;
+      font-size: clamp(2.7rem, 5.6vw, 4.6rem);
+      font-weight: 400;
+      line-height: 1.04;
+      color: var(--ink);
+      margin-bottom: 1.5rem;
     }
 
-    .hero h1 em {
-      font-style: italic;
-      color: var(--peach-dark);
-    }
+    .hero h1 span { display: block; }
+    .hero h1 span + span { margin-top: 0.3em; color: var(--tomato); }
 
     .hero-sub {
-      font-size: 1.15rem;
-      color: var(--text-light);
+      font-size: 1.25rem;
+      color: var(--brown);
+      max-width: 27em;
+      line-height: 1.55;
+      margin-bottom: 2rem;
+    }
+
+    .hero .store-buttons { justify-content: flex-start; }
+
+    .hero-art { position: relative; }
+
+    /* Sunburst behind the characters, like the badge */
+    .hero-art::before {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      left: 50%;
+      top: 50%;
+      width: 200vmax;
+      height: 200vmax;
+      transform: translate(-50%, -50%);
+      background: repeating-conic-gradient(rgba(233,174,69,0.32) 0deg 7.5deg, transparent 7.5deg 15deg);
+      pointer-events: none;
+    }
+
+    .hero-art img {
+      display: block;
+      width: 100%;
       max-width: 460px;
-      line-height: 1.7;
-      margin-bottom: 2.5rem;
+      height: auto;
+      margin: 0 auto;
     }
 
     .store-buttons {
@@ -247,33 +258,24 @@
 
     .store-btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(61,35,20,0.15);
+      box-shadow: 0 8px 24px rgba(43,18,8,0.15);
     }
 
     .store-btn:active, .email-btn:active { transform: translateY(0); box-shadow: none; }
 
     .store-btn.apple {
-      background: var(--pit);
-      border-color: var(--pit);
+      background: var(--ink);
+      border-color: var(--ink);
       color: var(--white);
     }
 
     .store-btn.google {
       background: var(--white);
-      color: var(--pit);
-      border-color: var(--peach);
+      color: var(--ink);
+      border-color: var(--mustard);
     }
 
     .store-btn svg { width: 20px; height: 20px; flex-shrink: 0; }
-
-    .hero-phones {
-      display: block;
-      width: 100%;
-      max-width: 680px;
-      height: auto;
-      margin: 3rem auto 0;
-      position: relative;
-    }
 
     /* Peach / Pit / Stem labels, styled like the tags in the app */
     .tag {
@@ -304,22 +306,22 @@
       font-weight: 600;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--peach-deep);
+      color: var(--tomato);
       margin-bottom: 0.8rem;
     }
 
     .section-title {
-      font-family: 'Playfair Display', serif;
+      font-family: 'Caprasimo', Georgia, serif;
       font-size: clamp(1.8rem, 4vw, 2.8rem);
-      font-weight: 700;
-      color: var(--pit);
+      font-weight: 400;
+      color: var(--ink);
       margin-bottom: 1rem;
       line-height: 1.2;
     }
 
     /* HOW IT WORKS */
     .how {
-      background: var(--gray);
+      background: var(--teal);
     }
 
     .how-inner {
@@ -344,7 +346,7 @@
     }
 
     .how-content p {
-      color: var(--text-light);
+      color: var(--ink);
       font-size: 1.05rem;
       line-height: 1.8;
       margin-bottom: 1.5rem;
@@ -367,8 +369,8 @@
       width: 36px;
       height: 36px;
       border-radius: 50%;
-      background: var(--peach);
-      color: var(--pit);
+      background: var(--mustard);
+      color: var(--ink);
       font-weight: 700;
       font-size: 0.9rem;
       display: flex;
@@ -380,20 +382,20 @@
     .step-text strong {
       display: block;
       font-weight: 600;
-      color: var(--pit);
+      color: var(--ink);
       margin-bottom: 0.2rem;
     }
 
     .step-text > span {
       display: block;
-      font-size: 0.9rem;
-      color: var(--text-light);
+      font-size: 1rem;
+      color: var(--ink);
       line-height: 1.5;
     }
 
     /* FOLLOW FRIENDS */
     .friends {
-      background: var(--white);
+      background: var(--cream);
     }
 
     .friends-inner {
@@ -406,7 +408,7 @@
     }
 
     .friends-content p {
-      color: var(--text-light);
+      color: var(--brown);
       font-size: 1.05rem;
       line-height: 1.8;
     }
@@ -417,15 +419,42 @@
       justify-content: center;
     }
 
-    .friends-visual img {
+    .post {
       width: 100%;
-      max-width: 240px;
-      height: auto;
-      filter: drop-shadow(0 20px 40px rgba(61,35,20,0.18));
+      max-width: 400px;
+      margin: 0;
+      padding: 1.5rem;
+      background: var(--white);
+      border: 2px solid var(--ink);
+      border-radius: 18px;
+      transform: rotate(1.5deg);
     }
 
+    .post-head {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+
+    .post-head small { margin-left: auto; font-size: 0.9rem; font-weight: 500; color: var(--brown); }
+
+    .post-avatar {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--teal);
+      font-size: 0.85rem;
+    }
+
+    .post p { margin: 0.35rem 0 1rem; font-size: 1.15rem; line-height: 1.4; }
+    .post p:last-child { margin-bottom: 0; }
+
     /* FEATURES */
-    .features { background: var(--white); }
+    .features { background: var(--cream); padding-top: 2rem; }
 
     .features-inner {
       max-width: 1100px;
@@ -434,7 +463,7 @@
     }
 
     .features-intro {
-      color: var(--text-light);
+      color: var(--brown);
       font-size: 1.05rem;
       line-height: 1.7;
       max-width: 560px;
@@ -449,7 +478,7 @@
     }
 
     .feature-card {
-      background: var(--gray);
+      background: var(--butter);
       border-radius: 20px;
       padding: 1.8rem;
     }
@@ -462,20 +491,20 @@
     }
 
     .feature-card h3 {
-      font-family: 'Playfair Display', serif;
+      font-family: 'Caprasimo', Georgia, serif;
       font-size: 1.2rem;
-      color: var(--pit);
+      color: var(--ink);
       margin-bottom: 0.5rem;
     }
 
     .feature-card p {
-      font-size: 0.92rem;
-      color: var(--text-light);
+      font-size: 1rem;
+      color: var(--brown);
       line-height: 1.6;
     }
 
     /* LOOK BACK */
-    .lookback { background: var(--peach-light); }
+    .lookback { background: var(--mustard); }
 
     .lookback-inner {
       max-width: 1100px;
@@ -487,7 +516,7 @@
     }
 
     .lookback-content p {
-      color: var(--text-light);
+      color: var(--ink);
       font-size: 1.05rem;
       line-height: 1.8;
       margin-bottom: 1rem;
@@ -509,7 +538,7 @@
     .lookback-phones img:last-child { transform: rotate(4deg); }
 
     /* PREMIUM */
-    .premium { background: var(--gray); }
+    .premium { background: var(--cream); }
 
     .premium-inner {
       max-width: 900px;
@@ -518,7 +547,7 @@
     }
 
     .premium-intro {
-      color: var(--text-light);
+      color: var(--brown);
       font-size: 1.05rem;
       line-height: 1.7;
       margin-bottom: 2.5rem;
@@ -540,14 +569,14 @@
       background: var(--white);
       border-radius: 14px;
       padding: 1.1rem 1.3rem;
-      font-size: 0.92rem;
-      color: var(--text-light);
+      font-size: 1rem;
+      color: var(--brown);
       line-height: 1.5;
     }
 
     .premium-list strong {
       display: block;
-      color: var(--pit);
+      color: var(--ink);
       margin-bottom: 0.15rem;
     }
 
@@ -558,25 +587,25 @@
     }
 
     .premium-way {
-      border: 2px solid var(--peach);
+      border: 2px solid var(--mustard);
       border-radius: 16px;
       padding: 1.4rem;
       background: var(--white);
     }
 
     .premium-way .big {
-      font-family: 'Playfair Display', serif;
+      font-family: 'Caprasimo', Georgia, serif;
       font-size: 1.6rem;
-      font-weight: 700;
+      font-weight: 400;
       font-variant-numeric: lining-nums;
       line-height: 1.3;
-      color: var(--peach-deep);
+      color: var(--tomato);
       margin-bottom: 0.3rem;
     }
 
     .premium-way p {
-      font-size: 0.9rem;
-      color: var(--text-light);
+      font-size: 1rem;
+      color: var(--brown);
       line-height: 1.5;
     }
 
@@ -589,7 +618,7 @@
     }
 
     .rating-summary strong { color: var(--white); font-size: 1.15rem; }
-    .rating-stars { color: var(--peach); letter-spacing: 2px; margin-right: 0.3rem; }
+    .rating-stars { color: var(--mustard); letter-spacing: 2px; margin-right: 0.3rem; }
 
     .reviews-more {
       text-align: center;
@@ -597,7 +626,7 @@
     }
 
     .reviews-more a {
-      color: var(--peach);
+      color: var(--mustard);
       font-weight: 600;
       text-decoration: none;
     }
@@ -606,7 +635,7 @@
 
     /* REVIEWS */
     .reviews {
-      background: var(--pit);
+      background: var(--teal-deep);
       color: var(--white);
     }
 
@@ -615,7 +644,9 @@
       margin: 0 auto;
     }
 
-    .reviews p.section-eyebrow { color: var(--peach); text-align: center; }
+    .how p.section-eyebrow, .lookback p.section-eyebrow { color: var(--ink); }
+    .download p.section-eyebrow { color: var(--butter); }
+    .reviews p.section-eyebrow { color: var(--mustard); text-align: center; }
     .reviews .section-title { color: var(--white); text-align: center; }
 
     .reviews-grid {
@@ -626,7 +657,7 @@
 
     .review-card {
       background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,185,158,0.2);
+      border: 1px solid rgba(233,174,69,0.2);
       border-radius: 16px;
       padding: 1.8rem;
       display: flex;
@@ -634,23 +665,23 @@
     }
 
     .review-stars {
-      color: var(--peach);
+      color: var(--mustard);
       font-size: 1rem;
       margin-bottom: 0.8rem;
       letter-spacing: 2px;
     }
 
     .review-title {
-      font-family: 'Playfair Display', serif;
+      font-family: 'Caprasimo', Georgia, serif;
       font-size: 1rem;
-      font-weight: 700;
-      color: var(--peach-mid);
+      font-weight: 400;
+      color: var(--butter);
       margin-bottom: 0.6rem;
     }
 
     .review-text {
-      font-size: 0.9rem;
-      line-height: 1.7;
+      font-size: 1rem;
+      line-height: 1.6;
       color: rgba(255,255,255,0.75);
       margin-bottom: 1rem;
     }
@@ -659,22 +690,23 @@
       margin-top: auto;
       font-size: 0.8rem;
       font-weight: 600;
-      color: var(--peach);
+      color: var(--mustard);
       letter-spacing: 0.05em;
     }
 
     /* DOWNLOAD CTA */
     .download {
-      background: linear-gradient(135deg, var(--peach-light) 0%, var(--peach-mid) 100%);
+      background: var(--tomato);
       text-align: center;
     }
 
     .download-inner { max-width: 600px; margin: 0 auto; }
 
-    .download .section-title { margin-bottom: 0.8rem; }
+    .download .section-title { margin-bottom: 0.8rem; color: var(--cream); }
+    .download a:focus-visible { outline-color: var(--butter); }
 
     .download p {
-      color: var(--pit-mid);
+      color: var(--cream);
       margin-bottom: 2rem;
       font-size: 1.05rem;
       line-height: 1.6;
@@ -682,7 +714,7 @@
 
     /* CONTACT */
     .contact {
-      background: var(--white);
+      background: var(--cream);
     }
 
     .contact-inner {
@@ -692,7 +724,7 @@
     }
 
     .contact p {
-      color: var(--text-light);
+      color: var(--brown);
       margin-bottom: 2rem;
       font-size: 1rem;
       line-height: 1.7;
@@ -702,7 +734,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.6rem;
-      background: var(--pit);
+      background: var(--ink);
       color: var(--white);
       padding: 0.9rem 2rem;
       border-radius: 12px;
@@ -713,7 +745,7 @@
     }
 
     .email-btn:hover {
-      background: var(--pit-mid);
+      background: var(--brown);
       transform: translateY(-1px);
     }
 
@@ -721,21 +753,21 @@
 
     .contact .email-address {
       margin: 1rem 0 0;
-      font-size: 0.9rem;
-      color: var(--text-light);
+      font-size: 1rem;
+      color: var(--brown);
     }
 
     /* SOCIAL */
     .social {
-      background: var(--gray);
+      background: var(--butter);
       text-align: center;
       padding: 3rem 2rem;
     }
 
     .social-title {
-      font-family: 'Playfair Display', serif;
+      font-family: 'Caprasimo', Georgia, serif;
       font-size: 1.4rem;
-      color: var(--pit);
+      color: var(--ink);
       margin-bottom: 1.5rem;
     }
 
@@ -753,21 +785,21 @@
       height: 48px;
       border-radius: 50%;
       background: var(--white);
-      border: 2px solid var(--peach);
+      border: 2px solid var(--mustard);
       text-decoration: none;
       transition: background 0.2s, transform 0.2s;
     }
 
     .social-link:hover {
-      background: var(--peach);
+      background: var(--mustard);
       transform: translateY(-2px);
     }
 
-    .social-link svg { width: 20px; height: 20px; color: var(--pit); }
+    .social-link svg { width: 20px; height: 20px; color: var(--ink); }
 
     /* FOOTER */
     footer {
-      background: var(--pit);
+      background: var(--ink);
       color: rgba(255,255,255,0.65);
       text-align: center;
       padding: 2rem;
@@ -778,18 +810,18 @@
     footer a {
       display: inline-block;
       padding: 0.3rem 0;
-      color: var(--peach-mid);
+      color: var(--butter);
       text-decoration: none;
       margin: 0 0.75rem;
     }
 
-    footer a:hover { color: var(--peach); }
+    footer a:hover { color: var(--mustard); }
 
     .footer-links { margin-bottom: 0.8rem; }
 
     /* RESPONSIVE */
     @media (max-width: 768px) {
-      .how-inner, .friends-inner, .lookback-inner {
+      .hero-inner, .how-inner, .friends-inner, .lookback-inner {
         grid-template-columns: 1fr;
         gap: 2rem;
       }
@@ -800,11 +832,21 @@
       .nav-links { display: none; }
 
       section { padding: 4rem 1.5rem; }
-      .hero { min-height: 0; padding: 3.5rem 1.5rem 3rem; }
+      .hero { padding: 1.5rem 1.5rem 3rem; text-align: center; }
+      .hero-art { order: -1; }
+      .hero-art img { max-width: 230px; }
+      .hero h1 { font-size: clamp(1.9rem, 9.6vw, 3.4rem); margin-bottom: 1rem; }
+      .hero-inner { gap: 1.25rem; }
+      .hero-sub { margin: 0 auto 1.5rem; font-size: 1.1rem; }
+      .hero .store-buttons { justify-content: center; }
       nav { gap: 1rem; padding: 0.9rem 1.5rem; }
 
       .premium-list { grid-template-columns: 1fr; }
       .premium-list li, .premium-list li:nth-child(n+4) { grid-column: auto; }
+    }
+
+    @media (max-width: 360px) {
+      nav { padding-inline: 1rem; gap: 0.75rem; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -843,20 +885,25 @@
 
   <!-- HERO -->
   <section class="hero">
-    <p class="section-eyebrow">Daily Reflection App</p>
-    <h1>A quick way to <em>journal</em></h1>
-    <p class="hero-sub">Share your best and worst of every day with friends.</p>
-    <div class="store-buttons">
-      <a href="https://apps.apple.com/us/app/peach-and-pit/id6736346637" class="store-btn apple" target="_blank" rel="noopener">
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-        App Store
-      </a>
-      <a href="https://play.google.com/store/apps/details?id=com.spencersilva.peachandpit&amp;pcampaignid=web_share" class="store-btn google" target="_blank" rel="noopener">
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg>
-        Google Play
-      </a>
+    <div class="hero-inner">
+      <div class="hero-content">
+        <h1><span>What was your peach today?</span> <span>What was your pit?</span></h1>
+        <p class="hero-sub">Peach and Pit is a quick way to journal. Share the best and worst part of your day with friends.</p>
+        <div class="store-buttons">
+          <a href="https://apps.apple.com/us/app/peach-and-pit/id6736346637" class="store-btn apple" target="_blank" rel="noopener">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+            App Store
+          </a>
+          <a href="https://play.google.com/store/apps/details?id=com.spencersilva.peachandpit&amp;pcampaignid=web_share" class="store-btn google" target="_blank" rel="noopener">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg>
+            Google Play
+          </a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="images/hero-badge.webp" width="880" height="880" fetchpriority="high" alt="A smiling peach and a smiling pit walking arm in arm" />
+      </div>
     </div>
-    <img class="hero-phones" src="images/hero-phones.webp" width="1400" height="1050" fetchpriority="high" alt="Peach and Pit's feed, Monthly Recap and On this day screens" />
   </section>
 
   <!-- HOW IT WORKS -->
@@ -867,8 +914,8 @@
       </div>
       <div class="how-content">
         <p class="section-eyebrow">How it works</p>
-        <h2 class="section-title">It’s simple.</h2>
-        <p>Once a day, users share their <strong>Peach</strong> (best part) and their <strong>Pit</strong> (worst part) — then rate their day on a scale from 1 to 5.</p>
+        <h2 class="section-title">One post a day</h2>
+        <p>Once a day, share your <strong>Peach</strong> (the best part) and your <strong>Pit</strong> (the worst part). Then rate the day from 1 to 5.</p>
         <ol class="how-steps">
           <li class="how-step">
             <div class="step-num" aria-hidden="true">1</div>
@@ -908,10 +955,18 @@
     <div class="friends-inner">
       <div class="friends-content">
         <p class="section-eyebrow">Stay Connected</p>
-        <h2 class="section-title">Follow Friends</h2>
-        <p>Follow friends and see their daily posts to stay connected — no matter where life takes you. It’s a simple, meaningful way to keep up with the people who matter most.</p>
+        <h2 class="section-title">Know how your friends are really doing</h2>
+        <p>Find out your sister got the job before she remembers to text you. Follow the people you care about and you’ll see their peach and pit every day they post.</p>
       </div>
-      <div class="friends-visual"><img src="images/badges/found_a_friend.webp" width="240" height="240" alt="Found a Friend badge" loading="lazy" /></div>
+      <div class="friends-visual">
+        <div class="post">
+          <div class="post-head"><span class="post-avatar" aria-hidden="true">MC</span> maya <small>Yesterday</small></div>
+          <span class="tag peach">Peach</span>
+          <p>Got the job offer!!</p>
+          <span class="tag pit">Pit</span>
+          <p>Coffee machine broke before work</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -919,8 +974,8 @@
   <section class="features" id="features">
     <div class="features-inner">
       <p class="section-eyebrow">Features</p>
-      <h2 class="section-title">More than a journal</h2>
-      <p class="features-intro">A minute a day adds up. Here’s what keeps people coming back.</p>
+      <h2 class="section-title">What keeps people coming back</h2>
+      <p class="features-intro">A minute a day adds up.</p>
       <div class="features-grid">
         <div class="feature-card">
           <img src="images/badges/365_day_streak.webp" width="240" height="240" alt="" loading="lazy" />
@@ -966,8 +1021,8 @@
   <section class="premium" id="premium">
     <div class="premium-inner">
       <p class="section-eyebrow">Premium</p>
-      <h2 class="section-title">Get even more out of every day</h2>
-      <p class="premium-intro">Peach and Pit is free. Premium unlocks a few extras.</p>
+      <h2 class="section-title">A few extras, if you want them</h2>
+      <p class="premium-intro">Peach and Pit is free. Premium adds these.</p>
       <ul class="premium-list">
         <li><strong>Memories</strong>See what you posted 1, 2 and 3 years ago, all in one place.</li>
         <li><strong>Deeper insights</strong>Your most-used words, monthly averages and more.</li>
@@ -995,8 +1050,8 @@
   <!-- REVIEWS -->
   <section class="reviews" id="reviews">
     <div class="reviews-inner">
-      <p class="section-eyebrow">What people are saying</p>
-      <h2 class="section-title">Discover the Power of Peach and Pit</h2>
+      <p class="section-eyebrow">Reviews</p>
+      <h2 class="section-title">What people say</h2>
       <p class="rating-summary"><span class="rating-stars" aria-hidden="true">★★★★★</span> <strong>4.9</strong> out of 5 · 36 ratings on the App Store</p>
       <div class="reviews-grid">
         <div class="review-card">
@@ -1044,8 +1099,8 @@
   <section class="download" id="download">
     <div class="download-inner">
       <p class="section-eyebrow">Get the app</p>
-      <h2 class="section-title">Download it today!</h2>
-      <p>Available free on iOS and Android. Start reflecting in minutes.</p>
+      <h2 class="section-title">So, how was your day?</h2>
+      <p>Free on iPhone and Android.</p>
       <div class="store-buttons">
         <a href="https://apps.apple.com/us/app/peach-and-pit/id6736346637" class="store-btn apple" target="_blank" rel="noopener">
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
@@ -1063,7 +1118,7 @@
   <section class="contact" id="contact">
     <div class="contact-inner">
       <p class="section-eyebrow">Get in touch</p>
-      <h2 class="section-title">Contact Us</h2>
+      <h2 class="section-title">Say hello</h2>
       <p>Have a question or feedback? We’d love to hear from you.</p>
       <a class="email-btn" href="mailto:support@peachandpit.com?subject=Peach%20and%20Pit">
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
@@ -1097,7 +1152,7 @@
       <a href="/privacy-policy">Privacy Policy</a>
       <a href="/terms-and-conditions">Terms and Conditions</a>
     </div>
-    <p>Copyright © 2026 Peach and Pit — All Rights Reserved.</p>
+    <p>Copyright © 2026 Peach and Pit. All Rights Reserved.</p>
   </footer>
 
 </body>
