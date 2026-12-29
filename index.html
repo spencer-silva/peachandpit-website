@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Peach and Pit</title>
   <meta name="description" content="Peach and Pit: Your daily reflection app. Track best & worst moments, share photos, connect with friends." />
+  <link rel="canonical" href="https://peachandpit.com/" />
   <meta property="og:title" content="Peach and Pit" />
   <meta property="og:description" content="A quick way to journal. Share your best and worst of every day with friends." />
   <meta property="og:type" content="website" />
@@ -19,7 +20,7 @@
   <link rel="icon" type="image/png" href="Designer-4-removebg-preview.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -28,6 +29,7 @@
       --peach-light: #fff4f0;
       --peach-mid: #ffd4c2;
       --peach-dark: #e8875f;
+      --peach-deep: #9a4520; /* peach for small text: readable on light backgrounds */
       --pit: #3d2314;
       --pit-mid: #7a4a2e;
       --white: #ffffff;
@@ -43,18 +45,52 @@
       color: var(--text);
       background: var(--white);
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
+
+    h1, h2, h3 { text-wrap: balance; }
+    p { text-wrap: pretty; }
+
+    a { -webkit-tap-highlight-color: rgba(255,185,158,0.3); }
+
+    a:focus-visible {
+      outline: 3px solid var(--peach-deep);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .store-btn:focus-visible, .email-btn:focus-visible { border-radius: 12px; }
+    .social-link:focus-visible { border-radius: 50%; }
+
+    .promo-banner a:focus-visible,
+    .reviews a:focus-visible,
+    footer a:focus-visible { outline-color: var(--peach); }
+
+    .skip-link {
+      position: absolute;
+      left: 1rem;
+      top: -4rem;
+      z-index: 200;
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      background: var(--pit);
+      color: var(--white);
+    }
+
+    .skip-link:focus { top: 0.75rem; }
 
     /* NAV */
     nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
+      position: sticky;
+      top: 0;
       z-index: 100;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 1.5rem;
       padding: 1rem 2rem;
       background: rgba(255,255,255,0.92);
+      -webkit-backdrop-filter: blur(12px);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(255,185,158,0.2);
     }
@@ -73,6 +109,7 @@
     }
 
     .nav-logo span {
+      white-space: nowrap;
       font-family: 'Playfair Display', serif;
       font-size: 1.1rem;
       font-weight: 700;
@@ -81,11 +118,13 @@
 
     .nav-links {
       display: flex;
-      gap: 2rem;
+      margin-left: auto;
+      gap: clamp(1.1rem, 2.4vw, 2rem);
       list-style: none;
     }
 
     .nav-links a {
+      white-space: nowrap;
       text-decoration: none;
       font-size: 0.9rem;
       font-weight: 500;
@@ -93,7 +132,22 @@
       transition: color 0.2s;
     }
 
-    .nav-links a:hover { color: var(--peach-dark); }
+    .nav-links a:hover { color: var(--peach-deep); }
+
+    .nav-cta {
+      padding: 0.55rem 1rem;
+      border-radius: 10px;
+      background: var(--pit);
+      color: var(--white);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+
+    .nav-cta:hover { background: var(--pit-mid); }
+    .nav-cta:focus-visible { border-radius: 10px; }
 
     /* PROMO BANNER */
     .promo-banner {
@@ -104,7 +158,7 @@
       font-size: 0.85rem;
       font-weight: 500;
       letter-spacing: 0.03em;
-      margin-top: 65px;
+      line-height: 1.5;
     }
 
     .promo-banner strong { color: var(--peach); }
@@ -127,6 +181,7 @@
       padding: 5rem 2rem 4rem;
       background: linear-gradient(160deg, var(--peach-light) 0%, var(--white) 60%);
       position: relative;
+      isolation: isolate;
       overflow: hidden;
     }
 
@@ -140,16 +195,8 @@
       top: -200px;
       right: -150px;
       opacity: 0.4;
+      z-index: -1; /* behind the headline */
       pointer-events: none;
-    }
-
-    .hero-eyebrow {
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--peach-dark);
-      margin-bottom: 1.2rem;
     }
 
     .hero h1 {
@@ -157,6 +204,7 @@
       font-size: clamp(2.8rem, 7vw, 5rem);
       font-weight: 700;
       line-height: 1.1;
+      letter-spacing: -0.01em;
       color: var(--pit);
       max-width: 700px;
       margin-bottom: 1.4rem;
@@ -167,7 +215,7 @@
       color: var(--peach-dark);
     }
 
-    .hero p {
+    .hero-sub {
       font-size: 1.15rem;
       color: var(--text-light);
       max-width: 460px;
@@ -185,8 +233,11 @@
     .store-btn {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 0.6rem;
-      padding: 0.85rem 1.6rem;
+      min-width: 172px;
+      padding: 0.85rem 1.5rem;
+      border: 2px solid transparent;
       border-radius: 12px;
       text-decoration: none;
       font-size: 0.95rem;
@@ -199,15 +250,18 @@
       box-shadow: 0 8px 24px rgba(61,35,20,0.15);
     }
 
+    .store-btn:active, .email-btn:active { transform: translateY(0); box-shadow: none; }
+
     .store-btn.apple {
       background: var(--pit);
+      border-color: var(--pit);
       color: var(--white);
     }
 
     .store-btn.google {
       background: var(--white);
       color: var(--pit);
-      border: 2px solid var(--peach);
+      border-color: var(--peach);
     }
 
     .store-btn svg { width: 20px; height: 20px; flex-shrink: 0; }
@@ -229,14 +283,12 @@
       font-weight: 700;
       padding: 0.1rem 0.55rem;
       border-radius: 5px;
-      margin-left: 0.3rem;
+      line-height: 1.4;
       vertical-align: 1px;
     }
 
-    .step-text .tag { font-size: 0.8rem; color: var(--white); line-height: 1.4; }
-
-    /* Keep section headings clear of the fixed nav when jumping to them */
-    section[id] { scroll-margin-top: 64px; }
+    /* Keep section headings clear of the sticky nav when jumping to them */
+    section[id] { scroll-margin-top: 68px; }
 
     .tag.peach { background: #6fdb7a; }
     .tag.pit { background: #ef967b; }
@@ -245,12 +297,14 @@
     /* SECTION BASE */
     section { padding: 5rem 2rem; }
 
-    .section-eyebrow {
-      font-size: 0.75rem;
+    /* Extra-specific so section paragraph styles don't override it */
+    section p.section-eyebrow {
+      font-size: 0.8rem;
+      line-height: 1.5;
       font-weight: 600;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--peach-dark);
+      color: var(--peach-deep);
       margin-bottom: 0.8rem;
     }
 
@@ -300,6 +354,7 @@
       display: flex;
       flex-direction: column;
       gap: 1.2rem;
+      list-style: none;
     }
 
     .how-step {
@@ -329,7 +384,8 @@
       margin-bottom: 0.2rem;
     }
 
-    .step-text span {
+    .step-text > span {
+      display: block;
       font-size: 0.9rem;
       color: var(--text-light);
       line-height: 1.5;
@@ -363,7 +419,7 @@
 
     .friends-visual img {
       width: 100%;
-      max-width: 280px;
+      max-width: 240px;
       height: auto;
       filter: drop-shadow(0 20px 40px rgba(61,35,20,0.18));
     }
@@ -470,12 +526,15 @@
 
     .premium-list {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(6, 1fr);
       gap: 1rem;
       text-align: left;
       list-style: none;
       margin-bottom: 2.5rem;
     }
+
+    .premium-list li { grid-column: span 2; }
+    .premium-list li:nth-child(n+4) { grid-column: span 3; }
 
     .premium-list li {
       background: var(--white);
@@ -509,7 +568,9 @@
       font-family: 'Playfair Display', serif;
       font-size: 1.6rem;
       font-weight: 700;
-      color: var(--peach-dark);
+      font-variant-numeric: lining-nums;
+      line-height: 1.3;
+      color: var(--peach-deep);
       margin-bottom: 0.3rem;
     }
 
@@ -522,8 +583,9 @@
     .rating-summary {
       text-align: center;
       color: rgba(255,255,255,0.75);
-      margin: -2rem 0 2.5rem;
+      margin-bottom: 2.5rem;
       font-size: 1rem;
+      line-height: 1.6;
     }
 
     .rating-summary strong { color: var(--white); font-size: 1.15rem; }
@@ -553,8 +615,8 @@
       margin: 0 auto;
     }
 
-    .reviews .section-eyebrow { color: var(--peach); }
-    .reviews .section-title { color: var(--white); text-align: center; margin-bottom: 3rem; }
+    .reviews p.section-eyebrow { color: var(--peach); text-align: center; }
+    .reviews .section-title { color: var(--white); text-align: center; }
 
     .reviews-grid {
       display: grid;
@@ -567,10 +629,9 @@
       border: 1px solid rgba(255,185,158,0.2);
       border-radius: 16px;
       padding: 1.8rem;
-      transition: transform 0.2s;
+      display: flex;
+      flex-direction: column;
     }
-
-    .review-card:hover { transform: translateY(-4px); }
 
     .review-stars {
       color: var(--peach);
@@ -595,6 +656,7 @@
     }
 
     .review-author {
+      margin-top: auto;
       font-size: 0.8rem;
       font-weight: 600;
       color: var(--peach);
@@ -615,6 +677,7 @@
       color: var(--pit-mid);
       margin-bottom: 2rem;
       font-size: 1.05rem;
+      line-height: 1.6;
     }
 
     /* CONTACT */
@@ -650,14 +713,14 @@
     }
 
     .email-btn:hover {
-      background: var(--peach-dark);
+      background: var(--pit-mid);
       transform: translateY(-1px);
     }
 
     .email-btn svg { width: 20px; height: 20px; }
 
-    .email-address {
-      margin-top: 1rem;
+    .contact .email-address {
+      margin: 1rem 0 0;
       font-size: 0.9rem;
       color: var(--text-light);
     }
@@ -705,13 +768,16 @@
     /* FOOTER */
     footer {
       background: var(--pit);
-      color: rgba(255,255,255,0.5);
+      color: rgba(255,255,255,0.65);
       text-align: center;
       padding: 2rem;
       font-size: 0.85rem;
+      line-height: 1.6;
     }
 
     footer a {
+      display: inline-block;
+      padding: 0.3rem 0;
       color: var(--peach-mid);
       text-decoration: none;
       margin: 0 0.75rem;
@@ -729,18 +795,33 @@
       }
 
       /* Text first, then the picture, on phones */
-      .friends-visual { order: 2; }
+      .how-image, .friends-visual { order: 2; }
 
       .nav-links { display: none; }
+
+      section { padding: 4rem 1.5rem; }
+      .hero { min-height: 0; padding: 3.5rem 1.5rem 3rem; }
+      nav { gap: 1rem; padding: 0.9rem 1.5rem; }
+
+      .premium-list { grid-template-columns: 1fr; }
+      .premium-list li, .premium-list li:nth-child(n+4) { grid-column: auto; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+      .store-btn:hover, .email-btn:hover, .social-link:hover { transform: none; }
     }
   </style>
 </head>
 <body>
 
+  <a href="#main" class="skip-link">Skip to content</a>
+
   <!-- NAV -->
-  <nav>
+  <nav aria-label="Main">
     <a href="#" class="nav-logo">
-      <img src="Designer-4-removebg-preview.png" alt="Peach and Pit logo" />
+      <img src="Designer-4-removebg-preview.png" alt="" width="36" height="36" />
       <span>Peach and Pit</span>
     </a>
     <ul class="nav-links">
@@ -750,71 +831,74 @@
       <li><a href="#reviews">Reviews</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
+    <a href="#download" class="nav-cta">Get the app</a>
   </nav>
 
   <!-- PROMO BANNER -->
   <div class="promo-banner">
-    New here? Enter code <strong>NEW25</strong> when you sign up for a free month of Premium. <a href="#premium">What's included</a>
+    New here? Enter code <strong>NEW25</strong> when you sign up for a free month of Premium. <a href="#premium">What’s included</a>
   </div>
+
+  <main id="main">
 
   <!-- HERO -->
   <section class="hero">
-    <p class="hero-eyebrow">Daily Reflection App</p>
+    <p class="section-eyebrow">Daily Reflection App</p>
     <h1>A quick way to <em>journal</em></h1>
-    <p>Share your best and worst of every day with friends.</p>
+    <p class="hero-sub">Share your best and worst of every day with friends.</p>
     <div class="store-buttons">
       <a href="https://apps.apple.com/us/app/peach-and-pit/id6736346637" class="store-btn apple" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
         App Store
       </a>
-      <a href="https://play.google.com/store/apps/details?id=com.spencersilva.peachandpit&pcampaignid=web_share" class="store-btn google" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 23.76c.3.17.64.24.99.2l12.47-7.2-2.54-2.54-10.92 9.54zm-1.7-20.3C1.2 3.83 1 4.28 1 4.87v14.26c0 .59.2 1.04.49 1.41l.08.07L9.15 12v-.2L1.56 3.38l-.08.08zM18.76 9.8l-2.56-1.48-2.87 2.87 2.87 2.87 2.59-1.5c.74-.43.74-1.33-.03-1.76zM4.17.24L16.64 7.44l-2.54 2.54L4.17 1.43c-.45-.26-.88-.25-1.18-.08l1.18-1.11z"/></svg>
+      <a href="https://play.google.com/store/apps/details?id=com.spencersilva.peachandpit&amp;pcampaignid=web_share" class="store-btn google" target="_blank" rel="noopener">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg>
         Google Play
       </a>
     </div>
-    <img class="hero-phones" src="images/hero-phones.webp" width="1400" height="1050" alt="Peach and Pit's feed, Monthly Recap and On this day screens" />
+    <img class="hero-phones" src="images/hero-phones.webp" width="1400" height="1050" fetchpriority="high" alt="Peach and Pit's feed, Monthly Recap and On this day screens" />
   </section>
 
   <!-- HOW IT WORKS -->
   <section class="how" id="how">
     <div class="how-inner">
       <div class="how-image">
-        <img src="images/phone-feed.webp" width="600" height="1133" alt="Peach and Pit feed with friends' Peach and Pit posts" loading="lazy" />
+        <img src="images/phone-feed.webp" width="600" height="1134" alt="Peach and Pit feed with friends' Peach and Pit posts" loading="lazy" />
       </div>
       <div class="how-content">
         <p class="section-eyebrow">How it works</p>
-        <h2 class="section-title">It's simple.</h2>
+        <h2 class="section-title">It’s simple.</h2>
         <p>Once a day, users share their <strong>Peach</strong> (best part) and their <strong>Pit</strong> (worst part) — then rate their day on a scale from 1 to 5.</p>
-        <div class="how-steps">
-          <div class="how-step">
-            <div class="step-num">1</div>
+        <ol class="how-steps">
+          <li class="how-step">
+            <div class="step-num" aria-hidden="true">1</div>
             <div class="step-text">
               <strong>Share your <span class="tag peach">Peach</span></strong>
               <span>What was the best part of your day?</span>
             </div>
-          </div>
-          <div class="how-step">
-            <div class="step-num">2</div>
+          </li>
+          <li class="how-step">
+            <div class="step-num" aria-hidden="true">2</div>
             <div class="step-text">
               <strong>Share your <span class="tag pit">Pit</span></strong>
               <span>What was the hardest part of your day?</span>
             </div>
-          </div>
-          <div class="how-step">
-            <div class="step-num">3</div>
+          </li>
+          <li class="how-step">
+            <div class="step-num" aria-hidden="true">3</div>
             <div class="step-text">
               <strong>Add a <span class="tag stem">Stem</span> (optional)</strong>
-              <span>The weird part of your day, or anything that's neither a peach nor a pit.</span>
+              <span>The weird part of your day, or anything that’s neither a peach nor a pit.</span>
             </div>
-          </div>
-          <div class="how-step">
-            <div class="step-num">4</div>
+          </li>
+          <li class="how-step">
+            <div class="step-num" aria-hidden="true">4</div>
             <div class="step-text">
               <strong>Rate your day</strong>
               <span>Score it 1–5 and watch your calendar fill in with color.</span>
             </div>
-          </div>
-        </div>
+          </li>
+        </ol>
       </div>
     </div>
   </section>
@@ -825,7 +909,7 @@
       <div class="friends-content">
         <p class="section-eyebrow">Stay Connected</p>
         <h2 class="section-title">Follow Friends</h2>
-        <p>Follow friends and see their daily posts to stay connected — no matter where life takes you. It's a simple, meaningful way to keep up with the people who matter most.</p>
+        <p>Follow friends and see their daily posts to stay connected — no matter where life takes you. It’s a simple, meaningful way to keep up with the people who matter most.</p>
       </div>
       <div class="friends-visual"><img src="images/badges/found_a_friend.webp" width="240" height="240" alt="Found a Friend badge" loading="lazy" /></div>
     </div>
@@ -836,7 +920,7 @@
     <div class="features-inner">
       <p class="section-eyebrow">Features</p>
       <h2 class="section-title">More than a journal</h2>
-      <p class="features-intro">A minute a day adds up. Here's what keeps people coming back.</p>
+      <p class="features-intro">A minute a day adds up. Here’s what keeps people coming back.</p>
       <div class="features-grid">
         <div class="feature-card">
           <img src="images/badges/365_day_streak.webp" width="240" height="240" alt="" loading="lazy" />
@@ -872,8 +956,8 @@
         <p><strong>On this day</strong> <span class="tag pit">Premium</span> brings back what you posted one, two and three years ago, all in one place.</p>
       </div>
       <div class="lookback-phones">
-        <img src="images/phone-recap.webp" width="600" height="1133" alt="Monthly Recap screen with a color-coded calendar" loading="lazy" />
-        <img src="images/phone-onthisday.webp" width="600" height="1133" alt="On this day screen showing posts from past years" loading="lazy" />
+        <img src="images/phone-recap.webp" width="600" height="1134" alt="Monthly Recap screen with a color-coded calendar" loading="lazy" />
+        <img src="images/phone-onthisday.webp" width="600" height="1134" alt="On this day screen showing posts from past years" loading="lazy" />
       </div>
     </div>
   </section>
@@ -911,64 +995,64 @@
   <!-- REVIEWS -->
   <section class="reviews" id="reviews">
     <div class="reviews-inner">
-      <p class="section-eyebrow" style="text-align:center;">What people are saying</p>
+      <p class="section-eyebrow">What people are saying</p>
       <h2 class="section-title">Discover the Power of Peach and Pit</h2>
-      <p class="rating-summary"><span class="rating-stars">★★★★★</span> <strong>4.9</strong> out of 5 · 36 ratings on the App Store</p>
+      <p class="rating-summary"><span class="rating-stars" aria-hidden="true">★★★★★</span> <strong>4.9</strong> out of 5 · 36 ratings on the App Store</p>
       <div class="reviews-grid">
         <div class="review-card">
-          <div class="review-stars">★★★★★</div>
+          <div class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
           <div class="review-title">Great Social Media Replacement</div>
-          <p class="review-text">"As someone who has grown exhausted with traditional social media and algorithms, this app is a breath of fresh air. I’m able to get daily updates from the lives of my closest friends, without getting caught in a loop of endless scrolling, algorithms, targeted [ads] or AI slop. I couldn’t recommend this app highly enough!"</p>
+          <p class="review-text">“As someone who has grown exhausted with traditional social media and algorithms, this app is a breath of fresh air. I’m able to get daily updates from the lives of my closest friends, without getting caught in a loop of endless scrolling, algorithms, targeted [ads] or AI slop. I couldn’t recommend this app highly enough!”</p>
           <div class="review-author">gavcx</div>
         </div>
         <div class="review-card">
-          <div class="review-stars">★★★★★</div>
+          <div class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
           <div class="review-title">Best Journal App</div>
-          <p class="review-text">"This app has changed my life! Helps me be more mindful and grateful for the little things. It’s very easy to use and the reminders have helped me develop a positive habit of journaling daily."</p>
+          <p class="review-text">“This app has changed my life! Helps me be more mindful and grateful for the little things. It’s very easy to use and the reminders have helped me develop a positive habit of journaling daily.”</p>
           <div class="review-author">APagh</div>
         </div>
         <div class="review-card">
-          <div class="review-stars">★★★★★</div>
+          <div class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
           <div class="review-title">Such a positive app ♥️</div>
-          <p class="review-text">"I love this app. Not only is it a form of personal journalism, but I can keep tabs on my friends and family (whom I do not live close to). It’s not clogged up with [ads] and reels like FB or Insta. Just plain and simple. ☺️"</p>
+          <p class="review-text">“I love this app. Not only is it a form of personal journalism, but I can keep tabs on my friends and family (whom I do not live close to). It’s not clogged up with [ads] and reels like FB or Insta. Just plain and simple. ☺️”</p>
           <div class="review-author">MamaAnna4.0</div>
         </div>
         <div class="review-card">
-          <div class="review-stars">★★★★★</div>
+          <div class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
           <div class="review-title">Best Journal App out there.</div>
-          <p class="review-text">"I have always wanted to journal, but I find it hard to sacrifice time during the day to write how my day went. This is the perfect way to remember the most important parts."</p>
+          <p class="review-text">“I have always wanted to journal, but I find it hard to sacrifice time during the day to write how my day went. This is the perfect way to remember the most important parts.”</p>
           <div class="review-author">Forrest I.</div>
         </div>
         <div class="review-card">
-          <div class="review-stars">★★★★★</div>
+          <div class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
           <div class="review-title">Love this app!</div>
-          <p class="review-text">"My favorite part of the app is following close friends/family. I love getting a glimpse of what went well in their day and what’s been hard. It makes me feel more connected to them because I’ll often reach out to hear more about their day. … And the streak is super motivating to keep posting."</p>
+          <p class="review-text">“My favorite part of the app is following close friends/family. I love getting a glimpse of what went well in their day and what’s been hard. It makes me feel more connected to them because I’ll often reach out to hear more about their day. … And the streak is super motivating to keep posting.”</p>
           <div class="review-author">Lexjep</div>
         </div>
         <div class="review-card">
-          <div class="review-stars">★★★★★</div>
+          <div class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
           <div class="review-title">Little peaks at kid’s days</div>
-          <p class="review-text">"I love this app! It’s been so fun for our family to stay a little bit more in the know with what the highs and lows of my adult children’s days. It’s great."</p>
+          <p class="review-text">“I love this app! It’s been so fun for our family to stay a little bit more in the know with what the highs and lows of my adult children’s days. It’s great.”</p>
           <div class="review-author">LEB1996</div>
         </div>
       </div>
-      <p class="reviews-more"><a href="https://apps.apple.com/us/app/peach-and-pit/id6736346637?see-all=reviews" target="_blank" rel="noopener">Read more reviews on the App Store →</a></p>
+      <p class="reviews-more"><a href="https://apps.apple.com/us/app/peach-and-pit/id6736346637?see-all=reviews" target="_blank" rel="noopener">Read more reviews on the App Store <span aria-hidden="true">→</span></a></p>
     </div>
   </section>
 
   <!-- DOWNLOAD CTA -->
-  <section class="download">
+  <section class="download" id="download">
     <div class="download-inner">
-      <p class="section-eyebrow" style="text-align:center;">Get the app</p>
+      <p class="section-eyebrow">Get the app</p>
       <h2 class="section-title">Download it today!</h2>
       <p>Available free on iOS and Android. Start reflecting in minutes.</p>
       <div class="store-buttons">
         <a href="https://apps.apple.com/us/app/peach-and-pit/id6736346637" class="store-btn apple" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
           App Store
         </a>
-        <a href="https://play.google.com/store/apps/details?id=com.spencersilva.peachandpit&pcampaignid=web_share" class="store-btn google" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 23.76c.3.17.64.24.99.2l12.47-7.2-2.54-2.54-10.92 9.54zm-1.7-20.3C1.2 3.83 1 4.28 1 4.87v14.26c0 .59.2 1.04.49 1.41l.08.07L9.15 12v-.2L1.56 3.38l-.08.08zM18.76 9.8l-2.56-1.48-2.87 2.87 2.87 2.87 2.59-1.5c.74-.43.74-1.33-.03-1.76zM4.17.24L16.64 7.44l-2.54 2.54L4.17 1.43c-.45-.26-.88-.25-1.18-.08l1.18-1.11z"/></svg>
+        <a href="https://play.google.com/store/apps/details?id=com.spencersilva.peachandpit&amp;pcampaignid=web_share" class="store-btn google" target="_blank" rel="noopener">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg>
           Google Play
         </a>
       </div>
@@ -980,9 +1064,9 @@
     <div class="contact-inner">
       <p class="section-eyebrow">Get in touch</p>
       <h2 class="section-title">Contact Us</h2>
-      <p>Have a question or feedback? We'd love to hear from you.</p>
+      <p>Have a question or feedback? We’d love to hear from you.</p>
       <a class="email-btn" href="mailto:support@peachandpit.com?subject=Peach%20and%20Pit">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
         Email us
       </a>
       <p class="email-address">support@peachandpit.com</p>
@@ -991,19 +1075,21 @@
 
   <!-- SOCIAL -->
   <section class="social">
-    <h3 class="social-title">Follow Along</h3>
+    <h2 class="social-title">Follow Along</h2>
     <div class="social-links">
       <a href="https://www.instagram.com/peach_and_pit/" class="social-link" target="_blank" rel="noopener" aria-label="Instagram">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
       </a>
       <a href="https://www.tiktok.com/@peach_and_pit" class="social-link" target="_blank" rel="noopener" aria-label="TikTok">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.77a4.85 4.85 0 01-1.01-.08z"/></svg>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.77a4.85 4.85 0 01-1.01-.08z"/></svg>
       </a>
       <a href="https://www.x.com/peach_and_pit" class="social-link" target="_blank" rel="noopener" aria-label="X / Twitter">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
       </a>
     </div>
   </section>
+
+  </main>
 
   <!-- FOOTER -->
   <footer>
