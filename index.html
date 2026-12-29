@@ -157,7 +157,6 @@
       padding: 0.55rem 1rem;
       font-size: 0.85rem;
       font-weight: 500;
-      letter-spacing: 0.03em;
       line-height: 1.5;
     }
 
@@ -165,10 +164,10 @@
 
     .promo-banner a {
       color: var(--butter);
-      text-decoration: underline;
-      text-underline-offset: 2px;
-      white-space: nowrap;
+      text-decoration: none;
     }
+
+    .promo-banner a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
     /* HERO */
     .hero {
@@ -190,15 +189,12 @@
 
     .hero h1 {
       font-family: 'Caprasimo', Georgia, serif;
-      font-size: clamp(2.7rem, 5.6vw, 4.6rem);
+      font-size: clamp(2.7rem, 6vw, 5rem);
       font-weight: 400;
       line-height: 1.04;
       color: var(--ink);
       margin-bottom: 1.5rem;
     }
-
-    .hero h1 span { display: block; }
-    .hero h1 span + span { margin-top: 0.3em; color: var(--tomato); }
 
     .hero-sub {
       font-size: 1.25rem;
@@ -219,10 +215,13 @@
       z-index: -1;
       left: 50%;
       top: 50%;
-      width: 200vmax;
-      height: 200vmax;
+      width: 170%;
+      aspect-ratio: 1;
       transform: translate(-50%, -50%);
-      background: repeating-conic-gradient(rgba(233,174,69,0.32) 0deg 7.5deg, transparent 7.5deg 15deg);
+      background: repeating-conic-gradient(rgba(233,174,69,0.3) 0deg 7.5deg, transparent 7.5deg 15deg);
+      /* fade out before the rays reach the headline */
+      -webkit-mask-image: radial-gradient(closest-side, #000 50%, transparent);
+      mask-image: radial-gradient(closest-side, #000 50%, transparent);
       pointer-events: none;
     }
 
@@ -835,7 +834,7 @@
       .hero { padding: 1.5rem 1.5rem 3rem; text-align: center; }
       .hero-art { order: -1; }
       .hero-art img { max-width: 230px; }
-      .hero h1 { font-size: clamp(1.9rem, 9.6vw, 3.4rem); margin-bottom: 1rem; }
+      .hero h1 { font-size: clamp(2.1rem, 11vw, 3.6rem); margin-bottom: 1rem; }
       .hero-inner { gap: 1.25rem; }
       .hero-sub { margin: 0 auto 1.5rem; font-size: 1.1rem; }
       .hero .store-buttons { justify-content: center; }
@@ -878,7 +877,7 @@
 
   <!-- PROMO BANNER -->
   <div class="promo-banner">
-    New here? Enter code <strong>NEW25</strong> when you sign up for a free month of Premium. <a href="#premium">What’s included</a>
+    <a href="#premium">New here? Get a free month with <strong>NEW25</strong></a>
   </div>
 
   <main id="main">
@@ -887,8 +886,8 @@
   <section class="hero">
     <div class="hero-inner">
       <div class="hero-content">
-        <h1><span>What was your peach today?</span> <span>What was your pit?</span></h1>
-        <p class="hero-sub">Peach and Pit is a quick way to journal. Share the best and worst part of your day with friends.</p>
+        <h1>What was your peach today?</h1>
+        <p class="hero-sub">Share the best and worst of your day with friends.</p>
         <div class="store-buttons">
           <a href="https://apps.apple.com/us/app/peach-and-pit/id6736346637" class="store-btn apple" target="_blank" rel="noopener">
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
